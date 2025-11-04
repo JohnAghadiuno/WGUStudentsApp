@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.AssessmentEditorPage"
+             Title="AssessmentEditorPage">
+    
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Picker Title="Assessment Type"
+                ItemsSource="{Binding AvailableAssessmentTypes}"
+                SelectedItem="{Binding EditableAssessmentDetails.AssessmentType}" />
+
+            <Entry Placeholder="Assessment Title" Text="{Binding EditableAssessmentDetails.AssessmentTitle}" />
+            <DatePicker Date="{Binding EditableAssessmentDetails.AssessmentStartDate}" />
+            <DatePicker Date="{Binding EditableAssessmentDetails.AssessmentEndDate}" />
+
+            <Button Text="Save Assessment" Command="{Binding SaveAssessmentCommand}" />
+            <Button Text="Delete Assessment" Command="{Binding DeleteAssessmentCommand}" IsEnabled="{Binding EditableAssessmentDetails.AssessmentId}" />
+
+        </VerticalStackLayout>
+    </ContentPage>

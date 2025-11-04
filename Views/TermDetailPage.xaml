@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.TermDetailPage"
+             Title="TermDetailPage">
+
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="{Binding SelectedTerm.TermTitle}" FontAttributes="Bold" FontSize="22" />
+            <Label Text="{Binding SelectedTerm.TermStartDate, StringFormat='Start: {0:MMM dd, yyyy}'}" />
+            <Label Text="{Binding SelectedTerm.TermEndDate, StringFormat='End: {0:MMM dd, yyyy}'}" />
+
+            <Label Text="Courses" FontAttributes="Bold" FontSize="18" />
+            <CollectionView ItemsSource="{Binding CoursesInTerm}" SelectionMode="Single"
+                        SelectedItem="{Binding SelectedCourse}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="Gray" Padding="10">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding CourseTitle}" FontAttributes="Bold" />
+                                <Label Text="{Binding CourseStatus}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Add New Course" Command="{Binding AddCourseCommand}" />
+            <Button Text="Edit Selected Course" Command="{Binding EditCourseCommand}" IsEnabled="{Binding SelectedCourse}" />
+
+        </VerticalStackLayout>
+    </ContentPage>

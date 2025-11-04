@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.SettingsPage"
+             Title="Settings">
+   
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="25">
+
+                <Label Text="🔔 Notifications" FontAttributes="Bold" FontSize="20" />
+
+                <Switch IsToggled="{Binding NotificationsEnabled}" />
+                <Label Text="{Binding NotificationStatusText}" FontSize="14" />
+
+                <Button Text="Clear All Scheduled Alerts"
+                    Command="{Binding ClearAllNotificationsCommand}" />
+
+                <BoxView HeightRequest="1" Color="LightGray" />
+
+                <Label Text="🗃️ Data Management" FontAttributes="Bold" FontSize="20" />
+
+                <Button Text="Reset All Terms, Courses, and Assessments"
+                    Command="{Binding ResetAllDataCommand}" />
+
+                <BoxView HeightRequest="1" Color="LightGray" />
+
+                <Label Text="📱 App Info" FontAttributes="Bold" FontSize="20" />
+                <Label Text="Version 1.0.0" FontSize="14" />
+                <Label Text="Built for WGU students using .NET MAUI" FontSize="14" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>

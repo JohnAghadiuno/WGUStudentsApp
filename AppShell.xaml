@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="WGUStudentsApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:WGUStudentsApp.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="WGUStudentsApp">
+
+        <!-- Main Entry Point -->
+        <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate views:MainPage}"
+        Route="main" />
+
+        <!-- Academic Terms -->
+        <ShellContent
+        Title="Terms"
+        ContentTemplate="{DataTemplate views:TermListPage}"
+        Route="term-list" />
+
+        <!-- Term Details -->
+        <ShellContent
+        Title="Term Details"
+        ContentTemplate="{DataTemplate views:TermDetailPage}"
+        Route="term-detail" />
+
+        <!-- Course Details -->
+        <ShellContent
+        Title="Course Details"
+        ContentTemplate="{DataTemplate views:CourseDetailPage}"
+        Route="course-detail" />
+
+        <!-- Assessment Editor -->
+        <ShellContent
+        Title="Assessment Editor"
+        ContentTemplate="{DataTemplate views:AssessmentEditorPage}"
+        Route="assessment-editor" />
+
+        <!-- Settings -->
+        <ShellContent
+        Title="Settings"
+        ContentTemplate="{DataTemplate views:SettingsPage}"
+        Route="settings" />
+
+    </Shell>
+ 
+

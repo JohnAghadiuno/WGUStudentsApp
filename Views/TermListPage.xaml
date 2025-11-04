@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.TermListPage"
+             Title="TermListPage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <CollectionView ItemsSource="{Binding AcademicTermsCollection}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedAcademicTerm}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="Gray" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding TermTitle}" FontAttributes="Bold" FontSize="18"/>
+                            <Label Text="{Binding TermStartDate, StringFormat='Start: {0:MMM dd, yyyy}'}"/>
+                            <Label Text="{Binding TermEndDate, StringFormat='End: {0:MMM dd, yyyy}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Entry Placeholder="Enter Term Title" Text="{Binding SelectedAcademicTerm.TermTitle}" />
+        <DatePicker Date="{Binding SelectedAcademicTerm.TermStartDate}" />
+        <DatePicker Date="{Binding SelectedAcademicTerm.TermEndDate}" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Add Term" Command="{Binding AddNewAcademicTermCommand}" />
+            <Button Text="Delete Term" Command="{Binding DeleteSelectedAcademicTermCommand}" IsEnabled="{Binding SelectedAcademicTerm}" />
+            <Button Text="View Courses" Command="{Binding NavigateToCourseDetailCommand}" IsEnabled="{Binding SelectedAcademicTerm}" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

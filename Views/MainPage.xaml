@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.MainPage" 
+             Title="WGU">
+
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="25">
+
+                <Label Text="🎓 WGU Academic Tracker"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+                <Label Text="Track your terms, courses, and assessments with ease."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+                <Button Text="📅 View Academic Terms"
+                    FontSize="18"
+                    Command="{Binding NavigateToTermsCommand}" />
+
+                <Button Text="📘 Add a New Term"
+                    FontSize="18"
+                    Command="{Binding NavigateToAddTermCommand}" />
+
+                <Button Text="📊 View Course Summary"
+                    FontSize="18"
+                    Command="{Binding NavigateToCourseSummaryCommand}" />
+
+                <Button Text="🧪 Upcoming Assessments"
+                    FontSize="18"
+                    Command="{Binding NavigateToAssessmentOverviewCommand}" />
+
+                <Button Text="⚙️ Settings and Notifications"
+                    FontSize="18"
+                    Command="{Binding NavigateToSettingsCommand}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>

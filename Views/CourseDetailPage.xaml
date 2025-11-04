@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WGUStudentsApp.Views.CourseDetailPage"
+             Title="CourseDetailPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Entry Placeholder="Course Title" Text="{Binding EditableCourseDetails.CourseTitle}" />
+            <DatePicker Date="{Binding EditableCourseDetails.CourseStartDate}" />
+            <DatePicker Date="{Binding EditableCourseDetails.CourseEndDate}" />
+
+            <Picker Title="Course Status"
+                    ItemsSource="{Binding AvailableCourseStatusOptions}"
+                    SelectedItem="{Binding EditableCourseDetails.CourseStatus}" />
+
+            <Entry Placeholder="Instructor Name" Text="{Binding EditableCourseDetails.InstructorFullName}" />
+            <Entry Placeholder="Instructor Phone" Text="{Binding EditableCourseDetails.InstructorPhoneNumber}" Keyboard="Telephone" />
+            <Entry Placeholder="Instructor Email" Text="{Binding EditableCourseDetails.InstructorEmailAddress}" Keyboard="Email" />
+
+            <Editor Placeholder="Course Notes" Text="{Binding EditableCourseDetails.CourseNotes}" HeightRequest="100" />
+            <Button Text="Share Notes" Command="{Binding ShareCourseNotesCommand}" />
+
+            <Label Text="Assessments" FontAttributes="Bold" FontSize="18" />
+            <CollectionView ItemsSource="{Binding LinkedAssessments}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="Gray" Padding="10">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding AssessmentType}" FontAttributes="Bold" />
+                                <Label Text="{Binding AssessmentTitle}" />
+                                <Label Text="{Binding AssessmentStartDate, StringFormat='Start: {0:MMM dd}'}" />
+                                <Label Text="{Binding AssessmentEndDate, StringFormat='End: {0:MMM dd}'}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Add Assessment" Command="{Binding NavigateToAssessmentEditorCommand}" />
+            <Button Text="Save Course" Command="{Binding SaveCourseCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
